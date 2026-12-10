@@ -20,8 +20,8 @@
 .data
 
 # ---------- Arquivos ----------
-arquivo_atleta:     .asciz "C:/RARS/GerenciadorTreinos/atleta.dat"
-arquivo_treinos:    .asciz "C:/RARS/GerenciadorTreinos/treinos.dat"
+arquivo_atleta:     .asciz "atleta.dat"
+arquivo_treinos:    .asciz "treinos.dat"
 
 # ---------- Mensagens do menu ----------
 msg_menu: .asciz "\n========== GERENCIADOR DE ATLETA E TREINOS ==========\n1 - Cadastrar/atualizar atleta\n2 - Consultar atleta\n3 - Registrar treino\n4 - Consultar historico de treinos\n5 - Sair\nEscolha uma opcao: "
@@ -280,6 +280,10 @@ cadastrar_atleta:
     ecall
     la t0, altura
     fsw fa0, 0(t0)
+    
+    la t0, atleta_cadastrado
+    li t1, 1
+    sw t1, 0(t0)
 
     # Salva os dados do atleta no arquivo.
     jal salvar_atleta
@@ -297,9 +301,6 @@ salvar_atleta:
     li a7, 1024
     la a0, arquivo_atleta
     li a1, 1                  # write
-    ecall
-    
-    li a7, 1
     ecall
     
     blt a0, zero, erro_salvar_atleta
